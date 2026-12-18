@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Students</h2>
+
+<form class="search" method="get">
+  <input type="text" name="q" placeholder="Search by name" value="{{ q }}">
+  <select name="course">
+    <option value="">All courses</option>
+    {% for c in courses %}
+      <option value="{{ c.course }}" {% if c.course == course %}selected{% endif %}>{{ c.course }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Search</button>
+  <a class="btn grey" href="{{ url_for('index') }}">Reset</a>
+  <a class="btn green" href="{{ url_for('add') }}" style="margin-left:auto;">+ Add Student</a>
+</form>
+
+<table>
+  <tr>
+    <th>ID</th><th>Name</th><th>Age</th><th>Email</th><th>Course</th><th>Marks</th><th>Actions</th>
+  </tr>
+  {% for s in students %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.age }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>{{ s.marks }}</td>
+    <td>
+      <a class="btn" href="{{ url_for('edit', sid=s.id) }}">Edit</a>
+      <form class="inline" method="post" action="{{ url_for('delete', sid=s.id) }}"
+            onsubmit="return confirm('Delete this student?');">
+        <button class="btn red" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7">No students found.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

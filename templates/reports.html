@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reports</h2>
+
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.total }}</div>Total Students</div>
+  <div class="card"><div class="num">{{ '%.2f'|format(stats.average) if stats.average is not none else '-' }}</div>Average Marks</div>
+  <div class="card"><div class="num">{{ stats.highest if stats.highest is not none else '-' }}</div>Highest Marks</div>
+  <div class="card"><div class="num">{{ stats.lowest if stats.lowest is not none else '-' }}</div>Lowest Marks</div>
+</div>
+
+<h3>Top 3 Students</h3>
+<table>
+  <tr><th>Name</th><th>Course</th><th>Marks</th></tr>
+  {% for s in top %}
+  <tr><td>{{ s.name }}</td><td>{{ s.course }}</td><td>{{ s.marks }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">No data yet.</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Students per Course</h3>
+<table>
+  <tr><th>Course</th><th>Students</th><th>Average Marks</th></tr>
+  {% for c in per_course %}
+  <tr><td>{{ c.course }}</td><td>{{ c.total }}</td><td>{{ '%.2f'|format(c.average) }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">No data yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
